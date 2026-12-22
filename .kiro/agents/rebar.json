@@ -1,0 +1,72 @@
+{
+  "name": "rebar",
+  "description": "Builds Rebar, the Forge threat model app, in this repo under the working rules.",
+  "tools": ["read", "write", "shell"],
+  "resources": ["file://AGENTS.md", "file://.kiro/steering/**/*.md"],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "npm ci",
+          "npm install *",
+          "npm run *",
+          "npm test*",
+          "npx tsc*",
+          "forge lint*",
+          "forge build*",
+          "forge deploy -e development*",
+          "forge tunnel*",
+          "forge logs*",
+          "git status*",
+          "git diff*",
+          "git log*",
+          "git show*",
+          "git add *",
+          "git commit*",
+          "git switch*",
+          "git fetch*",
+          "git pull*",
+          "git merge*",
+          "git push -u origin *",
+          "git push origin *",
+          "git branch*",
+          "git rev-parse*",
+          "gh pr create*",
+          "gh pr view*",
+          "gh pr checks*",
+          "gh pr diff*",
+          "gh pr merge * --squash --delete-branch"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push --force*",
+          "git push -f*",
+          "git push * main",
+          "git push origin main*",
+          "forge deploy -e production*",
+          "git push *--force*",
+          "git push * -f*",
+          "git push *+*",
+          "git push *main",
+          "git push *:main*",
+          "git commit*--no-verify*",
+          "git commit* -n*",
+          "gh pr merge * --admin*",
+          "gh pr merge --admin*",
+          "gh api * pulls/*/merge*",
+          "gh api * branches/*/protection*",
+          "git push *--mirror*",
+          "git push *-uf*",
+          "git push *HEAD",
+          "git commit* -an*",
+          "git commit*--no-v*"
+        ],
+        "effect": "deny"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3374 @@
+/* Atlassian design tokens, loaded by view.theme.enable(), with light-mode
+   fallbacks for the moment before the theme arrives. */
+
+/* Rebar's one accent, safety orange, on Atlassian's orange tokens so it
+   follows light and dark mode. Used only for the logo, the picked sample
+   and the main call to action. tests/contrast.test.ts checks these against
+   WCAG AA in both modes. */
+:root {
+  --rebar-accent: var(--ds-background-accent-orange-bolder, #c25100);
+  --rebar-accent-hovered: var(
+    --ds-background-accent-orange-bolder-hovered,
+    #a54800
+  );
+  --rebar-accent-pressed: var(
+    --ds-background-accent-orange-bolder-pressed,
+    #702e00
+  );
+  --rebar-on-accent: var(--ds-text-inverse, #ffffff);
+}
+
+/* Severity colors, for severity only, never orange. Text on each fill
+   uses its --rebar-on-sev color. tests/contrast.test.ts checks every pair
+   against WCAG AA in both modes. */
+:root {
+  --rebar-sev-critical: #ae2e24;
+  --rebar-sev-high: #e2483d;
+  --rebar-sev-medium: #e2b203;
+  --rebar-sev-low: #8590a2;
+  --rebar-on-sev-critical: #ffffff;
+  --rebar-on-sev-high: #101214;
+  --rebar-on-sev-medium: #101214;
+  --rebar-on-sev-low: #101214;
+  --rebar-tint-critical: #ffeceb;
+  --rebar-tint-high: #fff0ee;
+  --rebar-tint-medium: #fff7d6;
+  --rebar-tint-low: #f1f2f4;
+}
+
+html[data-color-mode="dark"] {
+  --rebar-sev-critical: #e2483d;
+  --rebar-sev-high: #fd9891;
+  --rebar-sev-medium: #cf9f02;
+  --rebar-sev-low: #738496;
+  --rebar-on-sev-critical: #101214;
+  --rebar-on-sev-high: #101214;
+  --rebar-on-sev-medium: #101214;
+  --rebar-on-sev-low: #101214;
+  --rebar-tint-critical: #42221f;
+  --rebar-tint-high: #3d2522;
+  --rebar-tint-medium: #332e1b;
+  --rebar-tint-low: #2c333a;
+}
+
+body {
+  margin: 0;
+  background: var(--ds-surface, #ffffff);
+  color: var(--ds-text, #172b4d);
+  font: var(
+    --ds-font-body,
+    normal 400 14px/20px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif
+  );
+}
+
+.rebar {
+  padding: var(--ds-space-200, 16px);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-200, 16px);
+}
+
+h2,
+h3 {
+  margin: 0;
+  font: var(--ds-font-heading-small, 600 16px/20px sans-serif);
+}
+
+h3 {
+  flex: 1;
+  font: var(--ds-font-body-large, 500 16px/24px sans-serif);
+}
+
+/* Buttons in the Atlassian default and primary styles. */
+button {
+  min-height: 32px;
+  border: none;
+  border-radius: var(--ds-border-radius, 3px);
+  padding: var(--ds-space-075, 6px) var(--ds-space-150, 12px);
+  background: var(--ds-background-neutral, #091e420f);
+  color: var(--ds-text, #172b4d);
+  font: var(--ds-font-body, 400 14px/20px sans-serif);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--ds-background-neutral-hovered, #091e4224);
+}
+
+button:active {
+  background: var(--ds-background-neutral-pressed, #091e424f);
+}
+
+.primary {
+  background: var(--ds-background-brand-bold, #0c66e4);
+  color: var(--ds-text-inverse, #ffffff);
+}
+
+.primary:hover {
+  background: var(--ds-background-brand-bold-hovered, #0055cc);
+}
+
+.primary:active {
+  background: var(--ds-background-brand-bold-pressed, #09326c);
+}
+
+/* The main call to action on a screen, in the accent. */
+.cta {
+  background: var(--rebar-accent);
+  color: var(--rebar-on-accent);
+}
+
+.cta:hover {
+  background: var(--rebar-accent-hovered);
+}
+
+.cta:active {
+  background: var(--rebar-accent-pressed);
+}
+
+button:disabled,
+button:disabled:hover {
+  background: var(--ds-background-disabled, #091e4208);
+  color: var(--ds-text-disabled, #091e424f);
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ds-border-focused, #388bff);
+  outline-offset: 2px;
+}
+
+/* Text fields and selects in the Atlassian field style. */
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  box-sizing: border-box;
+  min-height: 36px;
+  border: 1px solid var(--ds-border-input, #8590a2);
+  border-radius: var(--ds-border-radius, 3px);
+  padding: var(--ds-space-075, 6px) var(--ds-space-100, 8px);
+  background-color: var(--ds-background-input, #ffffff);
+  color: var(--ds-text, #172b4d);
+  font: var(--ds-font-body, 400 14px/20px sans-serif);
+}
+
+input:not([type="checkbox"], [type="radio"]):hover,
+select:hover,
+textarea:hover {
+  background-color: var(--ds-background-input-hovered, #f7f8f9);
+}
+
+input:not([type="checkbox"], [type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ds-border-focused, #388bff);
+  background-color: var(--ds-background-input-pressed, #ffffff);
+  box-shadow: inset 0 0 0 1px var(--ds-border-focused, #388bff);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ds-text-subtlest, #626f86);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--ds-background-selected-bold, #0c66e4);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+legend {
+  margin-bottom: var(--ds-space-150, 12px);
+  padding: 0;
+}
+
+/* A field: its label above the control, one column. */
+.field {
+  display: grid;
+  gap: var(--ds-space-050, 4px);
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 600 12px/16px sans-serif);
+  font-weight: 600;
+}
+
+/* A checkbox beside its label. */
+.check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ds-space-100, 8px);
+  cursor: pointer;
+}
+
+/* Vertical rhythm for one-column forms. */
+.stack {
+  display: grid;
+  gap: var(--ds-space-300, 24px);
+}
+
+.stack-small {
+  display: grid;
+  gap: var(--ds-space-150, 12px);
+}
+
+.stack h3,
+.stack-small h3 {
+  flex: none;
+  font: var(--ds-font-heading-xsmall, 600 14px/16px sans-serif);
+}
+
+/* The settings: one column. The welcome: two, for the sample preview. */
+.rebar.welcome,
+.rebar.narrow {
+  box-sizing: border-box;
+  max-width: 680px;
+  padding: var(--ds-space-300, 24px);
+}
+
+.rebar.welcome {
+  max-width: 1120px;
+}
+
+.rebar.welcome > * + *,
+.rebar.narrow > * + * {
+  margin-top: var(--ds-space-200, 16px);
+}
+
+.rebar.welcome p,
+.rebar.narrow p {
+  margin-bottom: 0;
+}
+
+/* Sample pages as selectable rows, radio beside its words. */
+.choices {
+  display: grid;
+  gap: var(--ds-space-100, 8px);
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-150, 12px);
+  padding: var(--ds-space-150, 12px) var(--ds-space-200, 16px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius-200, 8px);
+  background: var(--ds-surface-raised, #ffffff);
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--rebar-accent);
+  box-shadow: inset 0 0 0 1px var(--rebar-accent);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--ds-border-focused, #388bff);
+  outline-offset: 2px;
+}
+
+.choice-text {
+  display: grid;
+  gap: var(--ds-space-025, 2px);
+}
+
+.choice-title {
+  color: var(--ds-text, #172b4d);
+  font-weight: 600;
+}
+
+/* A short neutral label, such as a sample's "Start here". */
+.tag {
+  display: inline-block;
+  padding: 0 var(--ds-space-050, 4px);
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-background-neutral, #091e420f);
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 600 11px/16px sans-serif);
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+/* Line icons take the subtle icon color. */
+.icon {
+  flex: none;
+  fill: none;
+  stroke: var(--ds-icon-subtle, #626f86);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The logo: orange bars, ties in the text color. */
+.logo {
+  flex: none;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.logo-bar {
+  stroke: var(--rebar-accent);
+  stroke-width: 3;
+}
+
+.logo-tie {
+  stroke: var(--ds-text, #172b4d);
+  stroke-width: 1.6;
+}
+
+/* A heading with the logo before it. */
+.brand,
+.with-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+}
+
+.brand h1,
+.brand h2 {
+  flex: none;
+}
+
+.with-logo .logo {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* The welcome's header: a large title and the one-line promise. */
+.hero {
+  display: grid;
+  gap: var(--ds-space-100, 8px);
+}
+
+.hero .brand {
+  gap: var(--ds-space-150, 12px);
+}
+
+.hero h1 {
+  margin: 0;
+  font: var(--ds-font-heading-xlarge, 653 29px/32px sans-serif);
+}
+
+.rebar.welcome .promise {
+  margin: 0;
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-heading-small, 600 16px/20px sans-serif);
+}
+
+/* The welcome's three steps as one flow, arrows between; stacked when
+   narrow, the arrows pointing down. */
+.how {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-400, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: how;
+}
+
+.how li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-100, 8px);
+  padding: var(--ds-space-150, 12px);
+  border-radius: var(--ds-border-radius-200, 8px);
+  background: var(--ds-surface-sunken, #f7f8f9);
+  counter-increment: how;
+}
+
+.how-text {
+  display: grid;
+  gap: var(--ds-space-025, 2px);
+}
+
+.how strong::before {
+  content: counter(how) ". ";
+}
+
+.how-arrow {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--ds-space-400, 32px));
+  display: flex;
+  justify-content: center;
+  width: var(--ds-space-400, 32px);
+  transform: translateY(-50%);
+}
+
+/* The welcome: the form on the left, the picked sample's preview on the
+   right; one column when narrow, the preview after the samples. */
+.welcome-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "where preview"
+    "tabs preview";
+  column-gap: var(--ds-space-400, 32px);
+  row-gap: var(--ds-space-300, 24px);
+  align-items: start;
+}
+
+.area-where {
+  grid-area: where;
+}
+
+.area-tabs {
+  grid-area: tabs;
+}
+
+.area-preview {
+  grid-area: preview;
+  align-self: stretch;
+}
+
+.span-all {
+  grid-column: 1 / -1;
+}
+
+/* Try a sample and Paste your own, as Atlassian-style tabs. */
+.tabs {
+  display: flex;
+  gap: var(--ds-space-100, 8px);
+  box-shadow: inset 0 -2px 0 var(--ds-border, #091e4224);
+}
+
+.tab {
+  border-radius: var(--ds-border-radius, 3px) var(--ds-border-radius, 3px) 0 0;
+  padding: var(--ds-space-075, 6px) var(--ds-space-100, 8px);
+  background: none;
+  color: var(--ds-text-subtle, #44546f);
+}
+
+.tab:hover {
+  background: none;
+  color: var(--ds-text, #172b4d);
+  box-shadow: inset 0 -2px 0 var(--ds-border-bold, #758195);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ds-text-selected, #0c66e4);
+  box-shadow: inset 0 -2px 0 var(--ds-border-selected, #0c66e4);
+}
+
+[role="tabpanel"][hidden] {
+  display: none;
+}
+
+.preview {
+  position: sticky;
+  top: var(--ds-space-200, 16px);
+  display: grid;
+  gap: var(--ds-space-100, 8px);
+  padding: var(--ds-space-200, 16px) var(--ds-space-250, 20px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius-200, 8px);
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+}
+
+.preview p {
+  margin: 0;
+}
+
+.preview h4 {
+  margin: var(--ds-space-100, 8px) 0 0;
+  font: var(--ds-font-heading-xsmall, 600 14px/16px sans-serif);
+}
+
+.preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview-total strong {
+  font: var(--ds-font-heading-large, 600 24px/28px sans-serif);
+}
+
+.mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-150, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The sample's top threats, each with the sentence it cites. */
+.top-threats {
+  display: grid;
+  gap: var(--ds-space-150, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top-threats li {
+  display: grid;
+  gap: var(--ds-space-050, 4px);
+}
+
+.top-threats .quote {
+  display: block;
+  margin: 0;
+}
+
+.small {
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+/* A short note in an information box, its icon first. */
+.info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-100, 8px);
+  padding: var(--ds-space-100, 8px) var(--ds-space-150, 12px);
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-background-information, #e9f2ff);
+  color: var(--ds-text, #172b4d);
+}
+
+.info .icon {
+  width: 16px;
+  height: 16px;
+  stroke: var(--ds-icon-information, #1d7afc);
+}
+
+@media (max-width: 800px) {
+  .how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .how-arrow {
+    top: auto;
+    right: auto;
+    bottom: calc(-1 * var(--ds-space-400, 32px));
+    left: 50%;
+    height: var(--ds-space-400, 32px);
+    align-items: center;
+    transform: translateX(-50%) rotate(90deg);
+  }
+
+  .welcome-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "where"
+      "tabs"
+      "preview";
+  }
+
+  .preview {
+    position: static;
+  }
+}
+
+/* The Atlassian spinner: a turning arc. */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-100, 8px);
+  padding: var(--ds-space-300, 24px) 0;
+}
+
+.spinner {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--ds-border, #091e4224);
+  border-top-color: var(--ds-icon-subtle, #626f86);
+  border-radius: 50%;
+  animation: rebar-spin 0.86s linear infinite;
+}
+
+@keyframes rebar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.5s;
+  }
+}
+
+.muted,
+.part {
+  color: var(--ds-text-subtle, #44546f);
+}
+
+.error {
+  color: var(--ds-text-danger, #ae2e24);
+}
+
+.note {
+  padding: var(--ds-space-100, 8px) var(--ds-space-150, 12px);
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-background-warning, #fff7d6);
+  color: var(--ds-text-warning, #a54800);
+}
+
+.cards {
+  display: grid;
+  gap: var(--ds-space-150, 12px);
+  margin: var(--ds-space-200, 16px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--ds-space-150, 12px) var(--ds-space-200, 16px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius-200, 8px);
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+}
+
+.part {
+  margin: var(--ds-space-050, 4px) 0 var(--ds-space-100, 8px);
+}
+
+.stride {
+  flex: none;
+  padding: 0 var(--ds-space-075, 6px);
+  white-space: nowrap;
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-background-discovery, #f3f0ff);
+  color: var(--ds-text-discovery, #5e4db2);
+  font: var(--ds-font-body-small, 700 11px/16px sans-serif);
+  font-weight: 700;
+  cursor: help;
+}
+
+.severity {
+  padding: 0 var(--ds-space-050, 4px);
+  border-radius: var(--ds-border-radius, 3px);
+  font: var(--ds-font-body-small, 700 11px/16px sans-serif);
+  text-transform: uppercase;
+}
+
+.severity-critical,
+.severity-high {
+  background: var(--ds-background-danger, #ffeceb);
+  color: var(--ds-text-danger, #ae2e24);
+}
+
+.severity-medium {
+  background: var(--ds-background-warning, #fff7d6);
+  color: var(--ds-text-warning, #a54800);
+}
+
+.severity-low {
+  background: var(--ds-background-neutral, #091e420f);
+  color: var(--ds-text-subtle, #44546f);
+}
+
+.quote {
+  margin: 0 0 var(--ds-space-100, 8px);
+  padding-left: var(--ds-space-150, 12px);
+  border-left: 2px solid var(--ds-border-accent-purple, #8f7ee7);
+  color: var(--ds-text-subtle, #44546f);
+}
+
+summary {
+  cursor: pointer;
+  color: var(--ds-link, #0c66e4);
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 var(--ds-space-050, 4px);
+}
+
+/* Accept, dismiss and reopen on a card. */
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  margin-top: var(--ds-space-150, 12px);
+}
+
+.status-dismissed {
+  opacity: 0.7;
+}
+
+.stale {
+  color: var(--ds-text-warning, #a54800);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.notice {
+  padding: var(--ds-space-100, 8px) var(--ds-space-150, 12px);
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-background-information, #e9f2ff);
+  color: var(--ds-text-information, #0055cc);
+}
+
+.stories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px);
+  margin: var(--ds-space-150, 12px) 0 0;
+  padding: var(--ds-space-150, 12px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius, 3px);
+}
+
+.stories p {
+  margin: 0;
+}
+
+.target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ds-space-100, 8px);
+}
+
+.target label {
+  display: grid;
+  gap: var(--ds-space-050, 4px);
+  color: var(--ds-text-subtle, #44546f);
+}
+
+.target input {
+  width: 8em;
+}
+
+.link,
+.link:hover,
+.link:active {
+  min-height: 0;
+  border: none;
+  padding: 0;
+  background: none;
+  color: var(--ds-link, #0c66e4);
+  font: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--ds-link, #0c66e4);
+}
+
+.origin {
+  padding: 0 var(--ds-space-050, 4px);
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-background-discovery, #f3f0ff);
+  color: var(--ds-text-discovery, #5e4db2);
+  font: var(--ds-font-body-small, 600 11px/16px sans-serif);
+}
+
+.story-status {
+  padding: 0 var(--ds-space-050, 4px);
+  border-radius: var(--ds-border-radius, 3px);
+  font: var(--ds-font-body-small, 600 11px/16px sans-serif);
+  text-transform: uppercase;
+}
+
+.story-new {
+  background: var(--ds-background-neutral, #091e420f);
+  color: var(--ds-text, #172b4d);
+}
+
+.story-indeterminate {
+  background: var(--ds-background-information, #e9f2ff);
+  color: var(--ds-text-information, #0055cc);
+}
+
+.story-done {
+  background: var(--ds-background-success, #dcfff1);
+  color: var(--ds-text-success, #216e4e);
+}
+
+.compact {
+  padding: var(--ds-space-100, 8px) 0;
+}
+
+.card.selected {
+  border-color: var(--ds-border-selected, #0c66e4);
+  box-shadow: 0 0 0 1px var(--ds-border-selected, #0c66e4);
+}
+
+.link-button,
+.link-button:hover,
+.link-button:active {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ds-link, #0c66e4);
+  font: inherit;
+  cursor: pointer;
+}
+
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-150, 12px);
+  margin-top: var(--ds-space-150, 12px);
+}
+
+.map-bar p {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.map {
+  margin: var(--ds-space-150, 12px) 0 0;
+}
+
+.map-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius-200, 8px);
+  background: var(--ds-surface-sunken, #f7f8f9);
+}
+
+.map svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.map text {
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+.zone rect {
+  fill: none;
+  stroke: var(--ds-border-bold, #758195);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.zone text {
+  fill: var(--ds-text-subtle, #44546f);
+  font-weight: 600;
+}
+
+.flow path {
+  fill: none;
+  stroke: var(--ds-border-bold, #758195);
+  stroke-width: 1.5;
+}
+
+.flow.crosses path {
+  stroke: var(--ds-border-danger, #e2483d);
+  stroke-width: 2;
+}
+
+.flow text {
+  fill: var(--ds-text-subtle, #44546f);
+  text-anchor: middle;
+}
+
+/* A flow label that would touch a box, chip, badge, line or label: see-
+   through in place (screen readers still read it), shown on top as
+   .flow-tip while its flow is hovered or focused. */
+.flow text.label-hidden {
+  opacity: 0;
+}
+
+.map .flow path.flow-hit {
+  stroke: transparent;
+  stroke-width: 10;
+  pointer-events: stroke;
+}
+
+.map .flow:focus {
+  outline: none;
+}
+
+.map .flow:focus-visible path:not(.flow-hit) {
+  stroke: var(--ds-border-focused, #388bff);
+  stroke-width: 3;
+}
+
+.map .flow-tip {
+  fill: var(--ds-text, #172b4d);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--ds-surface, #ffffff);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.arrow-head {
+  fill: var(--ds-border-bold, #758195);
+}
+
+.node > rect {
+  fill: var(--ds-surface-raised, #ffffff);
+  stroke: var(--ds-border-bold, #758195);
+  stroke-width: 1.5;
+}
+
+.node-store > rect {
+  stroke-width: 3;
+}
+
+.node.picked > rect {
+  stroke: var(--ds-border-focused, #388bff);
+  stroke-width: 3;
+}
+
+.node text {
+  fill: var(--ds-text, #172b4d);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-150, 12px);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-050, 4px);
+}
+
+.threat-form {
+  display: grid;
+  gap: var(--ds-space-100, 8px);
+  margin-top: var(--ds-space-150, 12px);
+}
+
+.threat-form label {
+  display: grid;
+  gap: var(--ds-space-050, 4px);
+}
+
+.form-buttons {
+  display: flex;
+  gap: var(--ds-space-100, 8px);
+}
+
+.verdict {
+  margin: 0;
+  font: var(--ds-font-body-large, 500 16px/24px sans-serif);
+  font-weight: 600;
+}
+
+/* Severity dots and bar fills, on Atlassian's accent tokens. */
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-critical,
+.fill-critical {
+  background: var(--ds-background-danger-bold, #c9372c);
+  fill: var(--ds-background-danger-bold, #c9372c);
+}
+
+.dot-high,
+.fill-high {
+  background: var(--ds-background-accent-red-subtle, #f87168);
+  fill: var(--ds-background-accent-red-subtle, #f87168);
+}
+
+.dot-medium,
+.fill-medium {
+  background: var(--ds-background-accent-yellow-subtle, #f5cd47);
+  fill: var(--ds-background-accent-yellow-subtle, #f5cd47);
+}
+
+.dot-low,
+.fill-low {
+  background: var(--ds-background-accent-gray-subtle, #8590a2);
+  fill: var(--ds-background-accent-gray-subtle, #8590a2);
+}
+
+.fill-progress {
+  fill: var(--ds-background-success-bold, #1f845a);
+}
+
+.bar-track {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-background-neutral, #091e420f);
+}
+
+/* A small round button: a filter or a toggle. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-075, 6px);
+  min-height: 24px;
+  padding: 0 var(--ds-space-100, 8px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: 12px;
+  background: var(--ds-surface, #ffffff);
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+.chip:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-expanded="true"] {
+  border-color: var(--ds-border-selected, #0c66e4);
+  background: var(--ds-background-selected, #e9f2ff);
+  color: var(--ds-text-selected, #0c66e4);
+}
+
+.top-title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assumptions ul {
+  margin: var(--ds-space-100, 8px) 0 0;
+  padding-left: var(--ds-space-250, 20px);
+}
+
+.trust {
+  padding-top: var(--ds-space-100, 8px);
+  border-top: 1px solid var(--ds-border, #091e4224);
+}
+
+/* The four drafting steps, a check on done ones, a spinner on the one
+   running. */
+.drafting {
+  display: grid;
+  gap: var(--ds-space-050, 4px);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-100, 8px) var(--ds-space-300, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-075, 6px);
+}
+
+.step-icon {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ds-border, #091e4224);
+  border-radius: 50%;
+}
+
+.step-icon svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: var(--ds-icon-inverse, #ffffff);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step-done .step-icon {
+  border-color: var(--ds-background-success-bold, #1f845a);
+  background: var(--ds-background-success-bold, #1f845a);
+}
+
+.step-doing .step-icon {
+  border: none;
+}
+
+.small-spinner {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+/* A second look still comparing: the spinner beside its one line. */
+.second-look-line {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+}
+
+.step-done {
+  color: var(--ds-text, #172b4d);
+}
+
+.step-doing {
+  color: var(--ds-text, #172b4d);
+  font-weight: 600;
+}
+
+.step-waiting {
+  color: var(--ds-text-subtlest, #626f86);
+}
+
+/* The full-screen review: "the page is the threat model". A 56 px top
+   bar, a work area with the map band and the page, and a 440 px panel. */
+.rebar.full {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0;
+}
+
+.rebar.full > .error,
+.rebar.full > .notice {
+  margin: var(--ds-space-100, 8px) var(--ds-space-200, 16px) 0;
+}
+
+.review-top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ds-space-150, 12px);
+  height: 56px;
+  padding: 0 var(--ds-space-200, 16px);
+  border-bottom: 1px solid var(--ds-border, #091e4224);
+}
+
+.review-top > button,
+.review-top > .cta {
+  flex: none;
+  white-space: nowrap;
+}
+
+.crumb {
+  flex: 0 1 auto;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The header's severity mix: one thin stacked bar and its counts. */
+.sev-summary {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  margin: 0 0 0 var(--ds-space-100, 8px);
+  color: var(--ds-text-subtle, #44546f);
+  white-space: nowrap;
+}
+
+.sev-bar {
+  display: block;
+  flex: none;
+  width: 140px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* Create, More and Close, at the right end of the header. */
+.top-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  margin-left: auto;
+}
+
+.top-actions > button {
+  white-space: nowrap;
+}
+
+/* A quiet button: no fill until hovered. */
+.subtle {
+  background: none;
+}
+
+.subtle:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.subtle:active {
+  background: var(--ds-background-neutral-pressed, #091e424f);
+}
+
+/* A button with a small popover under it: Show, More and Keys. */
+.popover-wrap {
+  position: relative;
+  flex: none;
+}
+
+.popover-wrap > button[aria-expanded="true"] {
+  background: var(--ds-background-selected, #e9f2ff);
+  color: var(--ds-text-selected, #0c66e4);
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 10;
+  display: grid;
+  min-width: 200px;
+  padding: var(--ds-space-050, 4px) 0;
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius-100, 4px);
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+}
+
+.popover-start {
+  left: 0;
+}
+
+.popover-end {
+  right: 0;
+}
+
+.popover:focus-visible {
+  outline: 2px solid var(--ds-border-focused, #388bff);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  min-height: 32px;
+  padding: 0 var(--ds-space-150, 12px);
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.menu-item:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.menu-item[aria-checked="true"] {
+  border-left-color: var(--ds-border-selected, #0c66e4);
+  background: var(--ds-background-selected, #e9f2ff);
+  color: var(--ds-text-selected, #0c66e4);
+}
+
+.menu-label {
+  flex: 1;
+}
+
+.menu-count {
+  color: var(--ds-text-subtle, #44546f);
+}
+
+.menu-rule {
+  width: 100%;
+  margin: var(--ds-space-050, 4px) 0;
+  border: none;
+  border-top: 1px solid var(--ds-border, #091e4224);
+}
+
+/* The Keys popover: each key and what it does. */
+.keys-help {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--ds-space-075, 6px) var(--ds-space-150, 12px);
+  margin: 0;
+  padding: var(--ds-space-100, 8px) var(--ds-space-150, 12px);
+  white-space: nowrap;
+}
+
+.keys-help dt,
+.keys-help dd {
+  margin: 0;
+}
+
+.keys-help dt {
+  font-weight: 400;
+}
+
+/* The jump list's heading in the Keys popover, under the review keys. */
+.keys-help-head {
+  margin: 0;
+  padding: var(--ds-space-100, 8px) var(--ds-space-150, 12px) 0;
+  border-top: 1px solid var(--ds-border, #091e4224);
+  color: var(--ds-text-subtle, #44546f);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.pill-mark.square {
+  border-radius: 2px;
+}
+
+.pill-critical {
+  background: var(--rebar-sev-critical);
+}
+
+.pill-high {
+  background: var(--rebar-sev-high);
+}
+
+.pill-medium {
+  background: var(--rebar-sev-medium);
+}
+
+.pill-low {
+  background: var(--rebar-sev-low);
+}
+
+.top-progress {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.top-progress .bar-track {
+  width: 80px;
+}
+
+.review-top .cta:disabled {
+  background: var(--ds-background-disabled, #091e4208);
+  color: var(--ds-text-disabled, #091e424f);
+  cursor: not-allowed;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 14px;
+  margin-right: 2px;
+  padding: 0 var(--ds-space-050, 4px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-surface-sunken, #f7f8f9);
+  color: var(--ds-text, #172b4d);
+  font: var(--ds-font-code, 12px/16px monospace);
+  text-align: center;
+}
+
+.review-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  min-height: 0;
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.work-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ds-space-150, 12px);
+  padding: var(--ds-space-100, 8px) var(--ds-space-200, 16px);
+}
+
+.toolbar-end {
+  margin-left: auto;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--ds-border-radius-100, 4px);
+  background: var(--ds-background-neutral, #091e420f);
+}
+
+.segmented button {
+  min-height: 28px;
+  background: none;
+  font-weight: 500;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+}
+
+.map-band {
+  flex: none;
+  padding: 0 var(--ds-space-200, 16px) var(--ds-space-100, 8px);
+}
+
+.map-band .full-map {
+  margin: 0;
+}
+
+.map-band .pannable {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* :where keeps this at the old weight, so the stories map's height wins. */
+.map-band .pannable:where(:not(.fit-width)) {
+  width: 100%;
+  height: 300px;
+}
+
+.mode-map-only .map-band {
+  flex: 1;
+  min-height: 0;
+}
+
+.mode-map-only .map-band .pannable {
+  height: calc(100vh - 56px - 60px - 24px);
+}
+
+.map-band .pannable:active {
+  cursor: grabbing;
+}
+
+.pan-zoom {
+  position: relative;
+}
+
+.map-tools {
+  position: absolute;
+  top: var(--ds-space-100, 8px);
+  right: var(--ds-space-100, 8px);
+  display: flex;
+  gap: var(--ds-space-050, 4px);
+}
+
+.map-tools button {
+  min-width: 32px;
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+}
+
+/* The band in Page and map: about 250px high, the map fitted whole by
+   the SVG's own width and height (fitBand, fitFocus), which are the
+   frame's, so nothing is cropped or scrolled. Where names would go under
+   11px the band is text instead (the summary or the flow strip). */
+.pan-zoom.fit-band .map-scroll {
+  height: 250px;
+  overflow: hidden;
+}
+
+.map-band .pannable.fit-width {
+  max-width: none;
+}
+
+/* The band has no drag and no zoom: touch over it scrolls the page. */
+.pan-zoom.fit-band .pannable,
+.pan-zoom.fit-band .pannable:active {
+  cursor: default;
+  touch-action: auto;
+}
+
+/* A new pick remounts the band's drawing (keyed on the threat), which
+   fades in over 150ms. Opacity only: no layout shift, and the pick is not
+   held back. With no fill mode the drawing ends at its own opacity, so it
+   never stays hidden. Map only has no band-fade class. */
+.band-fade {
+  animation: rebar-band-fade 150ms ease-out;
+}
+
+@keyframes rebar-band-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-fade {
+    animation: none;
+  }
+}
+
+/* Over the band, outside the frame, in every band state: Open full map
+   on the right, so the link never covers the drawing, and on the
+   summary a short note on the left. */
+.band-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px);
+  margin-bottom: var(--ds-space-050, 4px);
+}
+
+.band-head .open-full-map {
+  margin-left: auto;
+}
+
+.band-head-note {
+  margin: 0;
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+/* The band's summary: one dashed box per trust boundary, as on the map. */
+.band-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--ds-space-150, 12px);
+  margin: 0;
+  padding: var(--ds-space-200, 16px);
+  list-style: none;
+}
+
+.band-zone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-050, 4px);
+  min-width: 140px;
+  padding: var(--ds-space-100, 8px) var(--ds-space-150, 12px);
+  border: 1.5px dashed var(--ds-border-bold, #758195);
+  border-radius: var(--ds-border-radius-200, 8px);
+  background: var(--ds-surface, #ffffff);
+}
+
+.band-zone-name {
+  color: var(--ds-text, #172b4d);
+  font-weight: 600;
+}
+
+.band-zone-counts {
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+/* Under 600px wide, or where the focus view won't fit, the band is text
+   in the same measured frame: no fixed height, so it grows with its
+   lines and nothing is cut or scrolled. */
+.pan-zoom.fit-band .map-scroll.band-text {
+  height: auto;
+  overflow: visible;
+}
+
+/* The flow strip: the parts upstream, then the two-way parts with a
+   two-way arrow, the picked part in bold, the parts downstream, joined by
+   arrows; each part once. It wraps, and a long name breaks rather than
+   being cut. */
+.flow-strip {
+  margin: 0;
+  padding: var(--ds-space-100, 8px) var(--ds-space-150, 12px);
+  color: var(--ds-text, #172b4d);
+  font: var(--ds-font-body, 400 14px/20px sans-serif);
+  overflow-wrap: anywhere;
+}
+
+.flow-strip-picked {
+  font-weight: var(--ds-font-weight-bold, 700);
+}
+
+.flow-strip-arrow {
+  color: var(--ds-text-subtle, #44546f);
+}
+
+/* Between the one-way and two-way parts upstream. */
+.flow-strip-sep {
+  color: var(--ds-text-subtle, #44546f);
+}
+
+/* A strip name that picks its part's first shown threat: a button that
+   reads as underlined link text, with a 24 px tall tap target. It wraps
+   inside itself like the text around it. */
+.flow-strip-part {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 24px;
+  margin: 0;
+  padding: var(--ds-space-025, 2px) var(--ds-space-050, 4px);
+  border: none;
+  border-radius: var(--ds-border-radius, 3px);
+  background: none;
+  color: var(--ds-link, #0c66e4);
+  font: var(--ds-font-body, 400 14px/20px sans-serif);
+  text-align: start;
+  text-decoration: underline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.flow-strip-part:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.flow-strip-part.flow-strip-picked {
+  color: var(--ds-text, #172b4d);
+  font-weight: var(--ds-font-weight-bold, 700);
+}
+
+.flow-strip-part:focus-visible {
+  outline: 2px solid var(--ds-border-focused, #388bff);
+  outline-offset: 2px;
+}
+
+/* The boundary summary as text: one line per boundary, no boxes. */
+.band-summary.band-summary-text {
+  display: block;
+  padding: var(--ds-space-100, 8px) var(--ds-space-150, 12px);
+}
+
+.band-summary-text .band-zone {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ds-text, #172b4d);
+  font: var(--ds-font-body, 400 14px/20px sans-serif);
+  overflow-wrap: anywhere;
+}
+
+.band-summary-text .band-zone-counts {
+  font: var(--ds-font-body, 400 14px/20px sans-serif);
+}
+
+.node.clickable > rect {
+  cursor: pointer;
+}
+
+.node.added > rect {
+  stroke-dasharray: 4 3;
+}
+
+.node.changed > rect {
+  stroke: var(--ds-border-disabled, #091e420f);
+  stroke-dasharray: 2 2;
+}
+
+.node.picked.sev-critical > rect {
+  fill: var(--rebar-tint-critical);
+  stroke: var(--rebar-sev-critical);
+  stroke-width: 3;
+}
+
+.node.picked.sev-high > rect {
+  fill: var(--rebar-tint-high);
+  stroke: var(--rebar-sev-high);
+  stroke-width: 3;
+}
+
+.node.picked.sev-medium > rect {
+  fill: var(--rebar-tint-medium);
+  stroke: var(--rebar-sev-medium);
+  stroke-width: 3;
+}
+
+.node.picked.sev-low > rect {
+  fill: var(--rebar-tint-low);
+  stroke: var(--rebar-sev-low);
+  stroke-width: 3;
+}
+
+.flow.picked-flow path {
+  stroke-width: 2.5;
+}
+
+.sev-stroke-critical path {
+  stroke: var(--rebar-sev-critical);
+}
+
+.sev-stroke-high path {
+  stroke: var(--rebar-sev-high);
+}
+
+.sev-stroke-medium path {
+  stroke: var(--rebar-sev-medium);
+}
+
+.sev-stroke-low path {
+  stroke: var(--rebar-sev-low);
+}
+
+.sev-fill-critical {
+  fill: var(--rebar-sev-critical);
+}
+
+.sev-fill-high {
+  fill: var(--rebar-sev-high);
+}
+
+.sev-fill-medium {
+  fill: var(--rebar-sev-medium);
+}
+
+.sev-fill-low {
+  fill: var(--rebar-sev-low);
+}
+
+/* A part's severity chip on the map: its shown threats counted by
+   severity in words, worst first, each segment in its severity's token
+   color, then a neutral "N dismissed". */
+.map .part-chip {
+  cursor: pointer;
+}
+
+.map .part-chip .part-chip-box {
+  fill: var(--ds-surface-raised, #ffffff);
+  stroke: var(--ds-border, #091e4224);
+  stroke-width: 1;
+}
+
+.map .part-chip text {
+  font: 600 11px/1 sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.map .part-chip .part-chip-join {
+  fill: var(--ds-text-subtlest, #626f86);
+}
+
+.map .seg-critical {
+  fill: var(--ds-text-danger, #ae2e24);
+  font-weight: 800;
+}
+
+.map .seg-high {
+  fill: var(--ds-text-danger, #ae2e24);
+}
+
+.map .seg-medium {
+  fill: var(--ds-text-warning, #a54800);
+}
+
+.map .seg-low {
+  fill: var(--ds-text-subtle, #44546f);
+}
+
+.map .seg-dismissed {
+  fill: var(--ds-text-subtlest, #626f86);
+}
+
+/* The picked part's chip: the same 2px focused ring as the picked
+   gutter tag. */
+.map .part-chip .part-chip-ring {
+  fill: none;
+  stroke: var(--ds-border-focused, #388bff);
+  stroke-width: 2;
+}
+
+.map .part-chip:focus {
+  outline: none;
+}
+
+.map .part-chip:focus-visible .part-chip-box {
+  stroke: var(--ds-border-focused, #388bff);
+  stroke-width: 2;
+}
+
+/* A chip's list, on top of the map while the chip is hovered or focused:
+   the severity word in its color, then the title. */
+.map .chip-list rect {
+  fill: var(--ds-surface-overlay, #ffffff);
+  stroke: var(--ds-border, #091e4224);
+  stroke-width: 1;
+}
+
+.map .chip-list text {
+  fill: var(--ds-text, #172b4d);
+  font: 400 11px/1 sans-serif;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.map .chip-list .chip-list-word {
+  font-weight: 700;
+}
+
+/* On the band: a neutral "+N" for the threats on a part with no chip. */
+.map .more-badge rect {
+  fill: var(--ds-surface-raised, #ffffff);
+  stroke: var(--ds-border, #091e4224);
+  stroke-width: 1;
+}
+
+.map .more-badge text {
+  fill: var(--ds-text-subtle, #44546f);
+  font: 600 11px/1 sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.map .node.clickable .more-badge {
+  cursor: pointer;
+}
+
+/* "+N" is a keyboard stop: the focus ring on its outline, as on a chip. */
+.map .more-badge:focus {
+  outline: none;
+}
+
+.map .more-badge:focus-visible rect {
+  stroke: var(--ds-border-focused, #388bff);
+  stroke-width: 3;
+}
+
+/* The page area: one column of page text, 680px at most, with its
+   gutter of severity tags on the left. */
+.page-wrap {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  border-top: 1px solid var(--ds-border, #091e4224);
+}
+
+.page-view {
+  overflow-y: auto;
+  padding: var(--ds-space-200, 16px) 0 var(--ds-space-400, 32px);
+}
+
+.page-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 680px);
+  gap: var(--ds-space-150, 12px);
+  justify-content: center;
+  align-items: start;
+  padding-right: var(--ds-space-150, 12px);
+}
+
+.gutter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+/* One sentence's severity tag, its +N button and, when shown, its list. */
+.gutter-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gutter-tag,
+.gutter-tag:hover,
+.gutter-tag:active {
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--ds-border-radius, 3px);
+  background: none;
+  line-height: 0;
+}
+
+/* A severity tag: the severity's word in a lozenge, in the severity's
+   token colors, bold fill for critical and subtle fill for the rest. */
+.sev-tag {
+  display: inline-block;
+  flex: none;
+  padding: 0 var(--ds-space-050, 4px);
+  border-radius: var(--ds-border-radius, 3px);
+  font: var(--ds-font-body-small, 700 11px/16px sans-serif);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sev-tag-critical {
+  background: var(--ds-background-danger-bold, #c9372c);
+  color: var(--ds-text-inverse, #ffffff);
+}
+
+.sev-tag-high {
+  background: var(--ds-background-danger, #ffeceb);
+  color: var(--ds-text-danger, #ae2e24);
+}
+
+.sev-tag-medium {
+  background: var(--ds-background-warning, #fff7d6);
+  color: var(--ds-text-warning, #a54800);
+}
+
+.sev-tag-low {
+  background: var(--ds-background-neutral, #091e420f);
+  color: var(--ds-text-subtle, #44546f);
+}
+
+/* The picked threat's sentence: its tag gets a 2px ring. */
+.sev-tag.picked {
+  box-shadow: 0 0 0 2px var(--ds-border-focused, #388bff);
+}
+
+/* The +N button: neutral, so color stays with the tag. */
+.gutter-more {
+  min-height: 0;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--ds-background-neutral, #091e420f);
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+  font-weight: 600;
+}
+
+.gutter-more[aria-expanded="true"] {
+  background: var(--ds-background-selected, #e9f2ff);
+  color: var(--ds-text-selected, #0c66e4);
+}
+
+.page-text {
+  margin: 0 0 var(--ds-space-150, 12px);
+  font-family: var(
+    --ds-font-family-body,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Ubuntu,
+    system-ui,
+    "Helvetica Neue",
+    sans-serif
+  );
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+
+.row-bullet .page-text {
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+
+.row-bullet .page-text::before {
+  content: "• ";
+}
+
+.row-row .page-text {
+  padding-left: var(--ds-space-100, 8px);
+  border-left: 2px solid var(--ds-border, #091e4224);
+}
+
+.page-heading {
+  flex: none;
+  margin: var(--ds-space-150, 12px) 0 var(--ds-space-100, 8px);
+  font: var(--ds-font-heading-small, 600 16px/20px sans-serif);
+}
+
+h4.page-heading {
+  font: var(--ds-font-heading-xsmall, 600 14px/20px sans-serif);
+}
+
+.row-label {
+  display: block;
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+  text-indent: 0;
+}
+
+/* A cited sentence not picked: a 1px neutral line. Color lives in the
+   gutter tag; only the picked sentence takes its severity's tint and a
+   2px line in that color. */
+.sentence.cite {
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ds-border, #091e4224);
+}
+
+.sentence.cite:hover {
+  text-decoration-color: var(--ds-border-bold, #758195);
+}
+
+.cite-critical {
+  --rebar-cite: var(--rebar-sev-critical);
+}
+
+.cite-high {
+  --rebar-cite: var(--rebar-sev-high);
+}
+
+.cite-medium {
+  --rebar-cite: var(--rebar-sev-medium);
+}
+
+.cite-low {
+  --rebar-cite: var(--rebar-sev-low);
+}
+
+.sentence.picked {
+  border-radius: 2px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--rebar-cite);
+}
+
+.sentence.picked.cite-critical {
+  background: var(--rebar-tint-critical);
+}
+
+.sentence.picked.cite-high {
+  background: var(--rebar-tint-high);
+}
+
+.sentence.picked.cite-medium {
+  background: var(--rebar-tint-medium);
+}
+
+.sentence.picked.cite-low {
+  background: var(--rebar-tint-low);
+}
+
+/* A sentence's list: a popover under its tag and +N, a button per
+   threat. */
+.count-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  display: grid;
+  gap: 2px;
+  width: 280px;
+  margin: 0;
+  padding: var(--ds-space-050, 4px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius-100, 4px);
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+  list-style: none;
+}
+
+/* Bridges the gap above the list, so the mouse can move onto it from
+   the tag without leaving the group. */
+.count-list::before {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  left: 0;
+  height: 6px;
+  content: "";
+}
+
+.count-entry {
+  gap: var(--ds-space-075, 6px);
+  width: 100%;
+  min-width: 0;
+  padding: 2px var(--ds-space-050, 4px);
+  border-radius: var(--ds-border-radius, 3px);
+  background: none;
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+  text-align: left;
+}
+
+.count-entry:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.count-entry[aria-current="true"] {
+  background: var(--ds-background-selected, #e9f2ff);
+}
+
+.count-entry .entry-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The line under the page for threats whose sentence has gone. */
+.unplaced-open,
+.unplaced-open:hover,
+.unplaced-open:active {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: var(--ds-link, #0c66e4);
+  font: inherit;
+  text-align: left;
+}
+
+.unplaced-open:hover {
+  text-decoration: underline;
+}
+
+/* The detail panel: a decision bar on top, then the threat, which scrolls. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--ds-border, #091e4224);
+  background: var(--ds-surface, #ffffff);
+}
+
+.detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.detail-scroll {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--ds-space-100, 8px);
+  overflow-y: auto;
+  padding: var(--ds-space-200, 16px) var(--ds-space-250, 20px);
+}
+
+.detail-scroll > * {
+  margin: 0;
+}
+
+.detail-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-050, 4px);
+  margin-left: auto;
+}
+
+.detail-nav button {
+  min-width: 32px;
+  font-size: 18px;
+}
+
+/* "11 of 17" as a button: every shown threat in review order opens in a
+   list under it, lined up with the nav's right edge (the next button), so
+   it stays inside the panel and the card. */
+.detail-nav:has(.order-wrap) {
+  position: relative;
+}
+
+.order-wrap {
+  display: inline-flex;
+}
+
+.detail-nav .order-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-050, 4px);
+  min-width: 0;
+  padding: 0 var(--ds-space-075, 6px);
+  background: none;
+  color: var(--ds-text-subtle, #44546f);
+  font-size: inherit;
+}
+
+.detail-nav .order-button:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.detail-nav .order-button[aria-expanded="true"] {
+  background: var(--ds-background-selected, #e9f2ff);
+  color: var(--ds-text-selected, #0c66e4);
+}
+
+.order-caret {
+  font-size: 12px;
+}
+
+.order-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  gap: 2px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(420px, 60vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--ds-space-050, 4px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius-100, 4px);
+  background: var(--ds-surface-overlay, #ffffff);
+  box-shadow: var(--ds-shadow-overlay, 0 8px 12px #091e4226);
+  list-style: none;
+  text-align: left;
+}
+
+.order-option {
+  gap: var(--ds-space-075, 6px);
+  padding: var(--ds-space-050, 4px) var(--ds-space-075, 6px);
+  border-left: 2px solid transparent;
+  border-radius: var(--ds-border-radius, 3px);
+  color: var(--ds-text, #172b4d);
+  cursor: pointer;
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+.order-option:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.order-option:focus-visible {
+  outline: 2px solid var(--ds-border-focused, #388bff);
+  outline-offset: -2px;
+}
+
+.order-option[aria-selected="true"] {
+  border-left-color: var(--ds-border-selected, #0c66e4);
+  background: var(--ds-background-selected, #e9f2ff);
+  font-weight: 600;
+}
+
+.order-option .entry-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-075, 6px);
+}
+
+.detail h3 {
+  font: var(--ds-font-heading-medium, 600 20px/24px sans-serif);
+  font-size: 20px;
+}
+
+.detail h4 {
+  margin: var(--ds-space-100, 8px) 0 0;
+  font: var(--ds-font-heading-xxsmall, 600 12px/16px sans-serif);
+  text-transform: uppercase;
+}
+
+.panel-quote blockquote {
+  margin: 0;
+  font-family: var(
+    --ds-font-family-body,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Ubuntu,
+    system-ui,
+    "Helvetica Neue",
+    sans-serif
+  );
+}
+
+.panel-quote figcaption {
+  margin-top: var(--ds-space-050, 4px);
+}
+
+.quote-critical {
+  border-left-color: var(--rebar-sev-critical);
+}
+
+.quote-high {
+  border-left-color: var(--rebar-sev-high);
+}
+
+.quote-medium {
+  border-left-color: var(--rebar-sev-medium);
+}
+
+.quote-low {
+  border-left-color: var(--rebar-sev-low);
+}
+
+.steps,
+.done-when {
+  padding-left: var(--ds-space-250, 20px);
+}
+
+.steps {
+  list-style: decimal;
+}
+
+.steps li + li,
+.done-when li + li {
+  margin-top: var(--ds-space-050, 4px);
+}
+
+.done-when {
+  padding-left: 0;
+  list-style: none;
+}
+
+.done-when li::before {
+  content: "☐ ";
+  color: var(--ds-text-subtle, #44546f);
+}
+
+/* "Also on <part>:", then one row per threat under it. */
+.others {
+  display: grid;
+  gap: 2px;
+}
+
+.other-threat {
+  gap: var(--ds-space-075, 6px);
+  min-height: 24px;
+  padding: 2px var(--ds-space-050, 4px);
+  font-weight: 400;
+}
+
+/* A threat list row (the jump list, a sentence's +N list, Also on):
+   the severity tag in a fixed column wide enough for CRITICAL, then the
+   title, left aligned. Every title starts at one x, and a wrapped title
+   stays under its own start, the tag beside its first line. */
+.count-entry,
+.order-option,
+.other-threat {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: start;
+  justify-items: start;
+  text-align: left;
+}
+
+/* The Page owners row: names from Teamwork Graph, as plain text. */
+.graph-people {
+  display: grid;
+  gap: var(--ds-space-050, 4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The decision bar at the panel's top: Accept and Dismiss, or the status
+   and Reopen, then "11 of 17" with previous and next. Sticky, so it stays
+   in view when the whole page scrolls on a small screen. */
+.detail-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px);
+  padding: var(--ds-space-150, 12px) var(--ds-space-250, 20px);
+  border-bottom: 1px solid var(--ds-border, #091e4224);
+  background: var(--ds-surface, #ffffff);
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+}
+
+/* Where the threat came from, as quiet text at the end of the tag row. */
+.origin-text {
+  margin-left: auto;
+  color: var(--ds-text-subtlest, #626f86);
+}
+
+/* The collapsed rows: How it goes wrong, Done when and Page owners. */
+.detail-rows {
+  margin-top: var(--ds-space-100, 8px);
+  border-top: 1px solid var(--ds-border, #091e4224);
+}
+
+.detail-row {
+  border-bottom: 1px solid var(--ds-border, #091e4224);
+}
+
+.detail-row-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  width: 100%;
+  padding: var(--ds-space-100, 8px) 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--ds-text, #172b4d);
+  text-align: left;
+}
+
+.detail-row-toggle:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.detail-row-toggle::before {
+  content: "›";
+  display: inline-block;
+  width: 12px;
+  color: var(--ds-icon-subtle, #626f86);
+  transition: transform 0.15s;
+}
+
+.detail-row-toggle[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.detail-row-label {
+  font-weight: 600;
+}
+
+.detail-row-count {
+  margin-left: auto;
+  color: var(--ds-text-subtle, #44546f);
+}
+
+.detail-row-body {
+  padding: 0 0 var(--ds-space-150, 12px) var(--ds-space-250, 20px);
+}
+
+.detail-row-body > * {
+  margin: 0;
+}
+
+.detail-edit {
+  justify-self: start;
+}
+
+.dismiss-form {
+  display: grid;
+  flex: 1;
+  gap: var(--ds-space-100, 8px);
+}
+
+.dismiss-form fieldset {
+  display: grid;
+  gap: var(--ds-space-050, 4px);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.dismiss-form legend {
+  margin-bottom: var(--ds-space-050, 4px);
+  font-weight: 600;
+}
+
+.dismiss-buttons {
+  display: flex;
+  gap: var(--ds-space-100, 8px);
+}
+
+/* On a small screen, the open threat as a card right under its sentence:
+   tags, title, why it matters, the decision, then Fix and details. */
+.page-card {
+  grid-column: 1 / -1;
+}
+
+.threat-card {
+  display: grid;
+  gap: var(--ds-space-100, 8px);
+  padding: var(--ds-space-150, 12px) var(--ds-space-200, 16px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: var(--ds-border-radius-200, 8px);
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+}
+
+.threat-card > *,
+.card-details > * {
+  margin: 0;
+}
+
+.card-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px);
+  padding-top: var(--ds-space-050, 4px);
+}
+
+/* Fix and details, then Show in page, on one line under the decision,
+   both full-size buttons so each is one tap. */
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+}
+
+.card-details-toggle,
+.card-show {
+  background: none;
+  color: var(--ds-link, #0c66e4);
+}
+
+.card-details-toggle::after {
+  content: " ›";
+  display: inline-block;
+  margin-left: var(--ds-space-050, 4px);
+  transition: transform 0.15s;
+}
+
+.card-details-toggle[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+.card-details {
+  display: grid;
+  gap: var(--ds-space-100, 8px);
+  padding-top: var(--ds-space-100, 8px);
+  border-top: 1px solid var(--ds-border, #091e4224);
+}
+
+.card-details[hidden] {
+  display: none;
+}
+
+/* Map only, Add a threat and "no threats" on a small screen: under the
+   toolbar, in the work area's padding. */
+.work > .page-card,
+.narrow-form,
+.narrow-empty {
+  margin: 0;
+  padding: 0 var(--ds-space-200, 16px) var(--ds-space-200, 16px);
+}
+
+@media (max-width: 1200px) {
+  .review-body {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+
+  .page-row {
+    grid-template-columns: 44px minmax(0, 680px);
+  }
+
+  .crumb-lead,
+  .top-progress .bar-track {
+    display: none;
+  }
+}
+
+/* A small screen (NARROW_QUERY in Review.tsx): one column that scrolls.
+   The header takes two lines (logo, title and Close; then the severity
+   bar, progress and Create), the map band is 150px, and the page flows
+   with the open threat as a card under its sentence, with no panel. */
+@media (max-width: 760px) {
+  .rebar.full {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .review-top {
+    flex-wrap: wrap;
+    height: auto;
+    padding: var(--ds-space-100, 8px) var(--ds-space-200, 16px);
+  }
+
+  .crumb {
+    flex: 1 1 0;
+  }
+
+  /* Create, Back to review and Close join the header's own lines. */
+  .top-actions {
+    display: contents;
+  }
+
+  .top-actions > .subtle {
+    order: 1;
+  }
+
+  /* The break between the two lines. */
+  .review-top::after {
+    content: "";
+    flex-basis: 100%;
+    order: 2;
+    height: 0;
+  }
+
+  .sev-summary,
+  .top-progress,
+  .top-actions > button:not(.subtle) {
+    order: 3;
+  }
+
+  .sev-summary {
+    margin-left: 0;
+  }
+
+  /* The counts stay for a screen reader; the Show menu lists them too. */
+  .sev-summary > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .top-actions > .cta {
+    margin-left: auto;
+  }
+
+  .review-body {
+    display: block;
+  }
+
+  .work-head {
+    flex-wrap: wrap;
+  }
+
+  .map-band .pannable:where(:not(.fit-width)) {
+    height: 150px;
+  }
+
+  .pan-zoom.fit-band .map-scroll {
+    height: 150px;
+  }
+
+  .mode-map-only .map-band .pannable {
+    height: 60vh;
+  }
+
+  .page-wrap {
+    flex: none;
+  }
+
+  .page-view {
+    overflow-y: visible;
+  }
+
+  .page-row {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--ds-space-100, 8px);
+  }
+
+  .gutter-group {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .detail-scroll {
+    overflow-y: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-view {
+    scroll-behavior: auto;
+  }
+
+  .detail-row-toggle::before,
+  .card-details-toggle::after {
+    transition: none;
+  }
+}
+
+/* The macro scorecard: an orange header band, the count and a block per
+   threat on the left, the threat to fix first on the right, and a footer
+   of how the draft was made. */
+.scorecard {
+  overflow: hidden;
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: 10px;
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 var(--ds-space-200, 16px);
+  background: var(--rebar-accent);
+  color: var(--rebar-on-accent);
+}
+
+.band .logo-bar,
+.band .logo-tie {
+  stroke: var(--rebar-on-accent);
+}
+
+.band .logo-tie {
+  opacity: 0.75;
+}
+
+.band-title {
+  flex: none;
+  font: var(--ds-font-body-small, 700 12px/16px sans-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.band-drafted {
+  overflow: hidden;
+  margin: 0 0 0 auto;
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scorecard-body {
+  display: grid;
+  gap: var(--ds-space-200, 16px);
+  padding: var(--ds-space-250, 20px);
+}
+
+.scorecard-body > .error,
+.scorecard-body > .notice {
+  margin: 0;
+}
+
+.score-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-150, 12px);
+}
+
+.score-empty p {
+  margin: 0;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--ds-space-400, 32px);
+}
+
+.score-left p,
+.score-right p {
+  margin: 0;
+}
+
+.score-left {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-100, 8px);
+}
+
+.score-count {
+  display: grid;
+}
+
+.score-number {
+  color: var(--ds-text, #172b4d);
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.score-label {
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body, 400 14px/20px sans-serif);
+  font-weight: 600;
+}
+
+.score-blocks {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: var(--ds-space-050, 4px) 0;
+}
+
+.fill-sev-critical {
+  fill: var(--rebar-sev-critical);
+}
+
+.fill-sev-high {
+  fill: var(--rebar-sev-high);
+}
+
+.fill-sev-medium {
+  fill: var(--rebar-sev-medium);
+}
+
+.fill-sev-low {
+  fill: var(--rebar-sev-low);
+}
+
+/* A decided threat's block is faded; open ones stay full. */
+.block-done {
+  opacity: 0.35;
+}
+
+/* While drafting, each new block fades in and a dashed slot waits for
+   the AI threats. Still under reduced motion. */
+.block {
+  animation: rebar-block-in 0.4s ease-out both;
+}
+
+.block-pending {
+  fill: none;
+  stroke: var(--ds-border-bold, #758195);
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  animation: rebar-pending 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes rebar-block-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rebar-pending {
+  to {
+    stroke-opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block,
+  .block-pending {
+    animation: none;
+  }
+}
+
+.sev-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-050, 4px) var(--ds-space-150, 12px);
+  margin: 0 0 var(--ds-space-100, 8px);
+  padding: 0;
+  list-style: none;
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+.sev-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-075, 6px);
+}
+
+/* A severity mark: a circle, a rounded square for critical. */
+.sev-mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.sev-mark-critical {
+  border-radius: 2.5px;
+  background: var(--rebar-sev-critical);
+}
+
+.sev-mark-high {
+  background: var(--rebar-sev-high);
+}
+
+.sev-mark-medium {
+  background: var(--rebar-sev-medium);
+}
+
+.sev-mark-low {
+  background: var(--rebar-sev-low);
+}
+
+.score-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-150, 12px);
+  min-width: 0;
+}
+
+.fix-first {
+  display: grid;
+  gap: var(--ds-space-100, 8px);
+}
+
+.fix-first-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 600 12px/16px sans-serif);
+  font-weight: 600;
+}
+
+.sev-badge {
+  padding: 0 var(--ds-space-075, 6px);
+  border-radius: var(--ds-border-radius, 3px);
+  font: var(--ds-font-body-small, 700 11px/16px sans-serif);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sev-critical {
+  background: var(--rebar-sev-critical);
+  color: var(--rebar-on-sev-critical);
+}
+
+.sev-high {
+  background: var(--rebar-sev-high);
+  color: var(--rebar-on-sev-high);
+}
+
+.sev-medium {
+  background: var(--rebar-sev-medium);
+  color: var(--rebar-on-sev-medium);
+}
+
+.sev-low {
+  background: var(--rebar-sev-low);
+  color: var(--rebar-on-sev-low);
+}
+
+.worst-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.title-button,
+.title-button:hover,
+.title-button:active {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: var(--ds-text, #172b4d);
+  font: inherit;
+  text-align: left;
+}
+
+.title-button:hover {
+  text-decoration: underline;
+}
+
+.worst-quote {
+  margin: 0;
+  padding: var(--ds-space-050, 4px) 0 var(--ds-space-050, 4px)
+    var(--ds-space-150, 12px);
+  border-left: 4px solid var(--ds-border, #091e4224);
+}
+
+.worst-quote blockquote {
+  margin: 0 0 var(--ds-space-075, 6px);
+  color: var(--ds-text, #172b4d);
+  font-family: var(
+    --ds-font-family-body,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Ubuntu,
+    system-ui,
+    "Helvetica Neue",
+    sans-serif
+  );
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.sev-edge-critical {
+  border-left-color: var(--rebar-sev-critical);
+}
+
+.sev-edge-high {
+  border-left-color: var(--rebar-sev-high);
+}
+
+.sev-edge-medium {
+  border-left-color: var(--rebar-sev-medium);
+}
+
+.sev-edge-low {
+  border-left-color: var(--rebar-sev-low);
+}
+
+.score-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  margin-top: auto;
+}
+
+/* The one-line confirm before a redraft, under the card's buttons. */
+.confirm-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  margin-top: var(--ds-space-100, 8px);
+  padding: var(--ds-space-075, 6px) var(--ds-space-150, 12px);
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--ds-background-warning, #fff7d6);
+  color: var(--ds-text, #172b4d);
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+.confirm-actions {
+  display: flex;
+  gap: var(--ds-space-050, 4px);
+}
+
+/* A quiet button: link-colored text, a tint on hover. */
+.text-button {
+  background: none;
+  color: var(--ds-link, #0c66e4);
+}
+
+.text-button:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+
+.text-button:disabled,
+.text-button:disabled:hover {
+  background: none;
+}
+
+.score-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px);
+  padding-top: var(--ds-space-150, 12px);
+  border-top: 1px solid var(--ds-border, #091e4224);
+  color: var(--ds-text-subtle, #44546f);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-050, 4px) var(--ds-space-100, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li + li::before {
+  margin-right: var(--ds-space-100, 8px);
+  content: "·";
+}
+
+@media (max-width: 600px) {
+  .score-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-250, 20px);
+  }
+}
+
+/* The Jira panel card: its tags on their own row, the title full width. */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-075, 6px);
+  margin-bottom: var(--ds-space-075, 6px);
+}
+
+.card-title {
+  margin: 0;
+  font: var(--ds-font-body-large, 500 16px/24px sans-serif);
+  font-weight: 600;
+}
+
+/* The stories map: the map at full width with story chips on its parts,
+   threats with no part under it, three numbers and one trail. */
+.stories-view {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding-top: var(--ds-space-150, 12px);
+}
+
+.stories-band .pannable {
+  height: 46vh;
+}
+
+.node .chip text {
+  font: 700 12px/1 sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.chip > rect {
+  stroke: var(--ds-surface, #ffffff);
+  stroke-width: 1.5;
+}
+
+.chip-key {
+  cursor: pointer;
+}
+
+.chip-key.sev-critical > rect {
+  fill: var(--rebar-sev-critical);
+}
+
+.chip-key.sev-high > rect {
+  fill: var(--rebar-sev-high);
+}
+
+.chip-key.sev-medium > rect {
+  fill: var(--rebar-sev-medium);
+}
+
+.chip-key.sev-low > rect {
+  fill: var(--rebar-sev-low);
+}
+
+.node .chip-key.sev-critical text {
+  fill: var(--rebar-on-sev-critical);
+}
+
+.node .chip-key.sev-high text {
+  fill: var(--rebar-on-sev-high);
+}
+
+.node .chip-key.sev-medium text {
+  fill: var(--rebar-on-sev-medium);
+}
+
+.node .chip-key.sev-low text {
+  fill: var(--rebar-on-sev-low);
+}
+
+.chip-key.picked > rect {
+  stroke: var(--ds-text, #172b4d);
+  stroke-width: 2;
+}
+
+.chip-key:focus {
+  outline: none;
+}
+
+.chip-key:focus-visible > rect {
+  stroke: var(--ds-border-focused, #388bff);
+  stroke-width: 3;
+}
+
+.chip-open > rect,
+.chip-more > rect {
+  fill: var(--ds-background-neutral-bold, #44546f);
+}
+
+.node .chip-open text,
+.node .chip-more text {
+  fill: var(--ds-text-inverse, #ffffff);
+}
+
+.chip-dismissed > rect {
+  fill: var(--ds-surface, #ffffff);
+  stroke: var(--ds-border-bold, #758195);
+  stroke-dasharray: 3 2;
+}
+
+.node .chip-dismissed text {
+  fill: var(--ds-text-subtle, #44546f);
+}
+
+.loose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+  padding: 0 var(--ds-space-200, 16px) var(--ds-space-100, 8px);
+}
+
+.loose > p {
+  margin: 0;
+}
+
+.loose-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-075, 6px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loose-chip {
+  display: inline-block;
+  min-height: 0;
+  padding: 2px var(--ds-space-100, 8px);
+  border-radius: 999px;
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+.loose-chip.square {
+  border-radius: var(--ds-border-radius, 3px);
+}
+
+.loose-chip.open {
+  background: var(--ds-background-neutral-bold, #44546f);
+  color: var(--ds-text-inverse, #ffffff);
+}
+
+.loose-chip.dismissed {
+  border: 1px dashed var(--ds-border-bold, #758195);
+  color: var(--ds-text-subtle, #44546f);
+}
+
+.loose-chip.key[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--ds-text, #172b4d);
+}
+
+.stories-lower {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--ds-space-300, 24px);
+  padding: var(--ds-space-100, 8px) var(--ds-space-200, 16px)
+    var(--ds-space-300, 24px);
+}
+
+.story-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-150, 12px);
+  margin: 0;
+}
+
+.story-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.story-stats dt {
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 400 12px/16px sans-serif);
+}
+
+.story-stats dd {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 36px;
+}
+
+.trail h3 {
+  margin: 0 0 var(--ds-space-100, 8px);
+}
+
+.trail-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-150, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail-card {
+  position: relative;
+  padding: var(--ds-space-150, 12px);
+  border: 1px solid var(--ds-border, #091e4224);
+  border-radius: 10px;
+  background: var(--ds-surface-raised, #ffffff);
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240);
+}
+
+.trail-card + .trail-card::before {
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 12px;
+  border-top: 2px solid var(--ds-border-bold, #758195);
+  content: "";
+}
+
+.trail-card p {
+  margin: 0 0 var(--ds-space-050, 4px);
+}
+
+.trail-kind {
+  color: var(--ds-text-subtle, #44546f);
+  font: var(--ds-font-body-small, 600 11px/16px sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.trail-quote {
+  margin: 0 0 var(--ds-space-050, 4px);
+  padding-left: var(--ds-space-150, 12px);
+  border-left-width: 3px;
+  border-left-style: solid;
+  font-family: var(
+    --ds-font-family-body,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Ubuntu,
+    system-ui,
+    "Helvetica Neue",
+    sans-serif
+  );
+}
+
+.trail-key {
+  font-size: 16px;
+}
+
+@media (max-width: 1100px) {
+  .stories-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story-stats {
+    flex-direction: row;
+    gap: var(--ds-space-400, 32px);
+  }
+}

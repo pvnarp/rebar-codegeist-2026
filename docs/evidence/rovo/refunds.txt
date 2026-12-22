@@ -1,0 +1,27 @@
+Rovo answer, agent: Rebar Threat Reviewer
+Page: Rebar sample: Refunds service design (one-atlas-kjsr, space RE, page 9076737)
+Asked: List every threat on this page with its title, severity, part and source.
+Captured: Dec 19, 2026, about 6:24 PM CT
+
+There are 13 threats identified for the Rebar sample: Refunds service design page.
+
+ACCEPTED THREATS (8)
+Title | Severity | Part | Source
+Refund request accepted without verifying real session owner beyond basic check | High | Refunds API | "The Refunds API is public, so the website and the mobile app call it directly, without a server in between."
+Amount sent by the client is trusted | High | Refunds API | "The customer picks an order and an amount on the order page, and the website or app calls POST /refunds with the order ID and the refund amount."
+Public endpoint has no rate limit | High | Refunds API | "Refunds API: Public endpoint at /refunds that the website and mobile app call to request a refund."
+People can approve their own requests | High | Admin screen | "Any support agent can approve a pending refund from the admin screen, including one they created."
+Stored records expose sensitive data in full | High | Data store | "We keep the full card details from the original charge on the refund record, so support can confirm which card was refunded when a customer calls."
+Admin actions leave no audit record | Medium | Support agent | "Support agents can issue refunds and approve large ones from one admin screen."
+Admin screen actions lack described accountability for approvals | Medium | Admin screen | "The refund record keeps the current status, so agents can see where each refund stands."
+Admin screen allows issuing refunds for any order without ownership check | Medium | Admin screen | "Support agents can issue a refund for any order from the admin screen, for example when a parcel is lost."
+
+DISMISSED THREATS (5)
+Title | Severity | Part | Source
+Callback endpoint accepts status updates without verifying provider identity | High | Refunds API | "When the provider finishes, it calls our /refunds/callback endpoint with the refund ID and the final status."
+Inbound callback can be spoofed | High | Payment provider | "When the provider finishes, it calls our /refunds/callback endpoint with the refund ID and the final status."
+Refund queue job can be tampered or replayed | Medium | Refund queue | "The Refunds API saves a pending refund in the refunds database and puts a job on the refund queue."
+Refund worker trusts queue job and provider callback without re-validation | Medium | Refund worker | "The refund worker sends the order ID and the requested amount to the payment provider."
+Refund status and amount fields can be tampered without integrity checks | Medium | Refunds database | "Refunds database: Stores every refund and its status."
+
+TIMED RUN: Review click to Create stories, 1:04 (13 threats reviewed, 8 stories created in PLAT, 5 dismissed with a reason).

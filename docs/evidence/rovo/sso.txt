@@ -1,0 +1,24 @@
+Rovo answer, agent: Rebar Threat Reviewer
+Page: Rebar sample: Dockyard single sign-on (personal space, page 9109507; built there because the demo SSO page already lives in Rebar Evidence)
+Asked: List every threat on this page with its title, severity, part and source.
+Captured: Dec 19, 2026, about 6:25 PM CT
+
+There are 13 threats identified for the Rebar sample: Dockyard single sign-on page. All of these threats are currently to review.
+
+THREATS TO REVIEW (13)
+Title | Severity | Part | Source
+Account linking on unverified email claim allows account takeover | High | dockyard-web | "On first SSO sign-in, dockyard-web links the identity to an existing local account whenever the email claim matches, without checking that the provider has verified the email."
+Local accounts carry over history and API tokens into linked SSO identities without re-verification | High | Local accounts | "On first SSO sign-in, dockyard-web links the identity to an existing local account whenever the email claim matches, without checking that the provider has verified the email."
+Secrets sit in config files or logs | High | Deploy config file | "For that case Dockyard keeps one local admin account, and its password is stored in the deploy config file next to the database settings."
+Stored records expose sensitive data in full | High | Deploy config file | "For that case Dockyard keeps one local admin account, and its password is stored in the deploy config file next to the database settings."
+Admin actions leave no audit record | Medium | Users screen | "An admin can change any user's role or delete a linked account from the Users screen."
+Postgres database holds session and account data with no stated encryption or access control detail | Medium | Postgres database | "Sessions live in the existing Postgres database, in a new table with about 150 rows at steady state."
+Deploy log may not capture role changes, leaving no repudiation-resistant record | Medium | Deploy log | "Do we need an audit trail for role changes, or is the deploy log enough?"
+Single break-glass account with no monitoring can be locked out or disabled during an incident | Medium | Break-glass local admin account | "For that case Dockyard keeps one local admin account, and its password is stored in the deploy config file next to the database settings."
+Public callback route can be exhausted despite rate limiting | Medium | OIDC callback at /auth/callback | "The OIDC callback at /auth/callback is the only public route, and it is rate limited to 20 requests a minute per source address."
+Admin role change and account deletion on Users screen has no apparent secondary check | Medium | Users screen | "An admin can change any user's role or delete a linked account from the Users screen."
+No verification that secret retrieved at startup belongs to this environment | Medium | Secrets manager | "The client secret is read from the secrets manager at start-up and is never written to disk or to logs."
+Single SSO button with no fallback verification trusts provider redirect blindly | Low | Sign-in page | "The sign-in page gets one button, "Sign in with SSO", which redirects to the provider's authorize endpoint with our client ID and the openid, email and groups scopes."
+Session row deletion on sign-out is the only revocation path and can be bypassed | Low | Sessions table | "Sessions live in the existing Postgres database, in a new table with about 150 rows at steady state."
+
+TIMED RUN: Not timed; no stories created (threats left to review).

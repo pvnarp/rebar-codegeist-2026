@@ -1,0 +1,30 @@
+Rovo answer, agent: Rebar Threat Reviewer
+Page: Rebar sample: Rebar's own design (space RE, page 9142273)
+Asked: List every threat on this page with its title, severity, part and source.
+Captured: Dec 19, 2026, about 6:25 PM CT
+
+There are 16 threats identified for the Rebar sample: Rebar's own design page.
+
+ACCEPTED THREATS (6)
+Title | Severity | Part | Source
+Rebar database holds design sentences and threats readable beyond intended audience | Medium | Rebar database | "Rebar database: Forge SQL tables that hold the sentences, the threats, the reviews and the stories."
+Editor denies triggering a draft or story creation action | Medium | Editor | "An editor can draft a threat model from the page with one click."
+Stored threats or reviews can be tampered with without detection | Medium | Rebar database | "Rebar database: Forge SQL tables that hold the sentences, the threats, the reviews and the stories."
+Story sync trusts incoming Jira issue events without verifying source | Medium | Story sync | "Story sync: Trigger that receives Jira issue events and updates each story's status."
+Bulk story creation lacks per-threat authorization recheck | Medium | Threat model macro | "An editor creates stories for accepted threats with one click, at most 20 per click, and each story is created as that editor."
+Non-editor triggers threat actions by impersonating an editor session | Medium | Editor | "Only people who can edit the page can accept, dismiss or reopen a threat, and Rebar checks edit access on every action."
+
+DISMISSED THREATS (10)
+Title | Severity | Part | Source
+Page sentences sent to external LLM API may leak sensitive design data | High | AI pass | "AI pass: Background job that sends the page sentences to the Forge LLM API and drafts more threats."
+Prompt injection via page sentences alters AI threat drafting behavior | Medium | AI pass | "The AI pass sends the numbered sentences to the Forge LLM API inside a marked data block, and asks for threats in a strict schema."
+Threat review actions lack strong non-repudiation beyond basic log | Low | Threat model macro | "Each review saves who made it and when."
+Forge LLM API response spoofing or impersonation | Low | Forge LLM API | "AI pass: Background job that sends the page sentences to the Forge LLM API and drafts more threats."
+Story creation in Jira relies on trusting the editor identity passed by Rebar | Low | Jira | "An editor creates stories for accepted threats with one click, at most 20 per click, and each story is created as that editor."
+Rule pack drafts threats from unvalidated page sentences | Low | Rule pack | "Rule pack: Built-in rules that draft threats from the page sentences without AI."
+Threat reviewer agent could be used to perform actions beyond listing and drafting | Low | Threat reviewer agent | "Threat reviewer agent: Rovo agent that lists, explains and drafts threats for a page."
+Unbounded AI or rule pack writes could exhaust database storage | Low | Rebar database | "Rebar saves the sentences and the drafted threats in the Rebar database."
+Macro reads page as the user, allowing crafted content to spoof sentence source | Low | Threat model macro | "The macro reads the page as the user, splits it into numbered sentences, and runs the rule pack."
+Validator's keyword-overlap check can be bypassed to inject unfounded threats | Low | Validator | "A validator drops any AI threat whose cited sentence does not exist or shares no key words with it."
+
+TIMED RUN: 0:57, 16 threats reviewed, 6 stories created in PLAT, 10 dismissed with a reason.

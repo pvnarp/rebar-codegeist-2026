@@ -1,0 +1,8 @@
+.env
+.env.*
+node_modules/
+static/map/build/
+static/welcome/build/
+.DS_Store
+# submission material, kept out of the repo
+private/

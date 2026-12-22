@@ -1,0 +1,12 @@
+#!/bin/sh
+# Scans staged changes for secrets with gitleaks. Has no skip switch.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed, so the secret scan cannot run. Install gitleaks, then commit again." >&2
+  exit 1
+fi
+
+if gitleaks git --help >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact
+else
+  gitleaks protect --staged --redact
+fi

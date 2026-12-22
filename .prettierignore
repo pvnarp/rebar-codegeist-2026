@@ -1,0 +1,5 @@
+package-lock.json
+static/map/build/
+static/welcome/build/
+*.md
+.claude/settings.local.json

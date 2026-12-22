@@ -1,0 +1,22 @@
+Rovo answer, agent: Rebar Threat Reviewer
+Page: Rebar sample: Kubernetes ephemeral containers KEP-277 (space RE, page 9142295)
+Asked: List every threat on this page with its title, severity, part and source.
+Captured: Dec 19, 2026, about 6:25 PM CT
+
+There are 11 threats identified for the Rebar sample: Kubernetes ephemeral containers KEP-277 page. All of these threats are currently to review.
+
+THREATS TO REVIEW (11)
+Title | Severity | Part | Source
+Admission controllers not updated to guard ephemeral container updates | High | Admission controllers | "Admission plugins must be updated to guard /ephemeralcontainers."
+RBAC misconfiguration grants broad access to /ephemeralcontainers subresource | High | RBAC | "Use RBAC to control which users are allowed to access the /ephemeralcontainers subresource."
+Default-enabled feature gate allows ephemeral container features cluster-wide without opt-in restriction | High | EphemeralContainers feature gate | "Disable the feature using the EphemeralContainers feature gate."
+Cluster administrator actions on ephemeral container policy not attributable | Medium | Cluster administrators | "Cluster administrators will be expected to choose from one of the following mechanisms for restricting usage of ephemeral containers:"
+Attacker impersonates a debugging user to gain permissive security context | Medium | Humans debugging | "Ephemeral Containers, which are initiated by humans for debugging purposes, should be allowed a more permissive security context regular containers."
+Pruning of ephemeral containers via subresource bypasses cumulative policy | Medium | /ephemeralcontainers subresource | "Admission controllers should be able to enforce policy based on the cumulative pod specification, so operations that prune information, such as removing Ephemeral Containers should not be allowed."
+Spoofed administrator identity used to change ephemeral container restrictions | Medium | Cluster administrators | "Cluster administrators will be expected to choose from one of the following mechanisms for restricting usage of ephemeral containers:"
+Fake or malicious third-party admission controller accepted into pipeline | Medium | Third-party admission controller | "Write or use a third-party admission controller to allow or reject Pod updates that modify ephemeral containers based on the content of the update."
+Debugging human cannot be held accountable for ephemeral container actions | Medium | Humans debugging | "Ephemeral Containers, which are initiated by humans for debugging purposes, should be allowed a more permissive security context regular containers."
+Third-party admission controller decisions not attributable | Medium | Third-party admission controller | "Write or use a third-party admission controller to allow or reject Pod updates that modify ephemeral containers based on the content of the update."
+Direct or unguarded update of EphemeralContainers field bypasses subresource checks | Medium | Pod.Spec EphemeralContainers field | "Ephemeral containers are described in the EphemeralContainers field of Pod.Spec."
+
+TIMED RUN: Not timed; no stories created (threats left to review).

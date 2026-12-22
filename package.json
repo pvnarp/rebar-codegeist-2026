@@ -1,0 +1,57 @@
+{
+  "name": "rebar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns a Confluence design page into a reviewed threat model",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "build": "vite build static/map && cp static/icon/rebar-app-icon.svg static/map/build/ && vite build static/welcome",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "deploy:dev": "npm run build && forge deploy -e development",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "3.1.4",
+    "@forge/api": "8.4.0",
+    "@forge/bridge": "7.5.1",
+    "@forge/events": "3.0.9",
+    "@forge/llm": "1.0.9",
+    "@forge/realtime": "1.0.3",
+    "@forge/resolver": "2.0.2",
+    "@forge/sql": "4.0.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "31.1.0",
+    "playwright": "1.65.2",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.0"
+  },
+  "overrides": {
+    "prosemirror-view": {
+      ".": "1.42.6",
+      "prosemirror-model": "1.25.12"
+    },
+    "@forge/manifest": {
+      "glob": "14.0.9"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+Rovo answer, agent: Rebar Threat Reviewer
+Page: Rebar sample: Event pipeline notes (space RE, page 9175063)
+Asked: List every threat on this page with its title, severity, part and source.
+Captured: Dec 19, 2026, about 6:25 PM CT
+
+There are 11 threats identified for the Rebar sample: Event pipeline notes page. All of these threats are currently to review.
+
+THREATS TO REVIEW (11)
+Title | Severity | Part | Source
+Warehouse insert vulnerable to SQL injection from upstream data | Critical | Warehouse events table | "The loader builds its insert statements by pasting event fields straight into the SQL string."
+Replay script uses shared production broker password from a wiki | Critical | Replay script replay.sh | "Replays are run by hand with replay.sh from a laptop, using the production broker password from the team wiki."
+Loader builds SQL by string concatenation of event fields | Critical | Loader | "The loader builds its insert statements by pasting event fields straight into the SQL string."
+No signature or auth on public collector events | High | Browser collector | "The browser collector is a public endpoint, rate limited at the edge to 200 events a second per IP."
+Inbound callback can be spoofed | High | Partner | "Partners push events to our webhook at /ingest/partner, and we trust the partner_id field in the body to say who sent it."
+Stored records expose sensitive data in full | High | Data store | "The raw topic keeps full payloads for 90 days, and that includes card numbers whenever a client logs the checkout form by mistake."
+Manual replays run from a laptop are not logged or attributable | Medium | Replay script replay.sh | "When the loader breaks we replay from raw-events."
+Dead-letter topic has no owner and retains failed events forever | Medium | Dead-letter | "dead-letter; forever; nobody owns it, holds whatever failed to parse."
+Collector flooded by many IPs bypassing per-IP rate limit | Medium | Browser collector | "The browser collector is a public endpoint, rate limited at the edge to 200 events a second per IP."
+Retention mismatch leaves events exposed beyond needed scope | Low | Warehouse events table | "warehouse events table; 3 years; finance needs 7, TBD."
+Enricher adds geo and device info without access control review | Low | Enricher | "Enricher adds geo and device info, then writes to clean-events."
+
+TIMED RUN: Not timed; no stories created (threats left to review).

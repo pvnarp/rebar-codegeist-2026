@@ -1,0 +1,28 @@
+Rovo answer, agent: Rebar Threat Reviewer
+Page: Rebar sample: Satchel file sharing (space RE, page 9175041)
+Asked: List every threat on this page with its title, severity, part and source.
+Captured: Dec 19, 2026, about 6:25 PM CT
+
+There are 17 threats identified for the Rebar sample: Satchel file sharing page. All of these threats are currently to review.
+
+THREATS TO REVIEW (17)
+Title | Severity | Part | Source
+Preview worker converts untrusted files with elevated storage credentials | High | Preview worker | "The preview worker converts office documents and PDFs with a headless converter, and it runs on the API hosts with the API's storage credentials."
+Expired links remain usable for up to 24 hours due to delayed nightly cleanup | High | Nightly expiry job | "Expiry is enforced by a nightly job that deletes expired links, so a link can outlive its expiry by up to 24 hours."
+Preview worker and API share storage credentials, widening blast radius on bucket | High | Object store (satchel-prod bucket) | "There are four parts: the Satchel API (a module in the portal backend), the object store (an S3-style bucket named satchel-prod), the scanner, and the preview worker."
+Inbound callback can be spoofed | High | Satchel API | "The scanner reports its verdict by calling a webhook on the Satchel API, and the API marks the file clean or infected from the body of that call."
+Public endpoint has no rate limit | High | Satchel API | "Anyone with a link can fetch the file from the public download endpoint at /d/{token}, with no sign-in."
+Stored records expose sensitive data in full | High | Satchel API | "Link passwords are stored as typed so the owner can look them up later in the share dialog."
+No storage quota allows unbounded bucket growth or abuse | Medium | Object store (satchel-prod bucket) | "File bytes; satchel-prod bucket; Until the owner deletes the file."
+Browser-reported upload completion is trusted without server-side verification | Medium | Browser | "When the browser reports that the upload is done, the API writes a file row and returns the share link."
+Portal user denies uploading a file | Medium | Portal user (workspace member) | "Satchel is a small service inside the customer portal that lets a portal user upload a file and hand out a link to it."
+Preview conversion of large or malicious files can exhaust worker resources | Medium | Preview worker | "The preview worker converts office documents and PDFs with a headless converter, and it runs on the API hosts with the API's storage credentials."
+Recipient denies downloading a shared file | Low | Recipient with a link | "The recipient needs no account."
+Link row expiry or password tampering extends unauthorized access | Low | Link row store (Portal database) | "Link row (token, expiry, password); Portal database; Until expiry or revoke."
+Workspace admin identity spoofing to view file metadata | Low | Workspace admin | "Workspace admins can see file names, sizes and link counts for their workspace, but cannot open file contents unless they hold the link."
+Session or identity spoofing to upload as another workspace member | Low | Portal user (workspace member) | "Satchel is a small service inside the customer portal that lets a portal user upload a file and hand out a link to it."
+Download log retains IP and token data readable by unauthorized parties | Low | Download log (Log pipeline) | "Download log (token, time, IP); Log pipeline; 30 days."
+Owner identity spoofing to revoke or modify someone else's link | Low | Owner | "Owners can set an expiry of 1, 7 or 30 days."
+File row metadata exposure to unauthorized workspace viewers | Low | File row store (Portal database) | "File row (name, size, owner, workspace); Portal database; Same as the file."
+
+TIMED RUN: Not timed; no stories created (threats left to review).
