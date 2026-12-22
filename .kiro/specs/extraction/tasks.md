@@ -2,7 +2,7 @@
 
 > This tasks.md is the source of truth for what is built in this area. The order of work across areas is in [../README.md](../README.md). On any conflict, [docs/product.md](../../../docs/product.md) wins.
 
-Tasks 1 to 5 merged in PR #21; tasks 6 to 8 in the extraction-6-8 PR.
+Tasks 1 to 5 merged first; tasks 6 to 8 merged after them.
 
 - [x] 1. Fact-check the Haiku model id and any `llm` manifest change on developer.atlassian.com (`claude-haiku-5-5`, no manifest change; docs/decisions.md).
   - _Requirements: 4.2_

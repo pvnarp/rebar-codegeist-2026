@@ -1,6 +1,6 @@
 # Requirements: review view
 
-A full-screen review with the page text, the map and the cards side by side, plus Rebar's own threat model as a sample. Accept, dismiss and reopen are built in the macro ([core-draft](../core-draft/requirements.md)). The page text beside the cards, the sentence highlight and the Rebar sample page are built (PR #19); the full-screen review, edit, **Add a threat** and the assumptions strip are built too. The live AI pass on the sample is not. Based on [product.md](../../../docs/product.md), [architecture.md](../../../docs/architecture.md) and [security.md](../../../docs/security.md). product.md wins on any conflict.
+A full-screen review with the page text, the map and the cards side by side, plus Rebar's own threat model as a sample. Accept, dismiss and reopen are built in the macro ([core-draft](../core-draft/requirements.md)). The page text beside the cards, the sentence highlight and the Rebar sample page are built; the full-screen review, edit, **Add a threat** and the assumptions strip are built too. The live AI pass on the sample is not. Based on [product.md](../../../docs/product.md), [architecture.md](../../../docs/architecture.md) and [security.md](../../../docs/security.md). product.md wins on any conflict.
 
 ## Requirement 1: Open the review
 

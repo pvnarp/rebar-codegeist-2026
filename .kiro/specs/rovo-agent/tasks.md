@@ -16,9 +16,9 @@
   - _Requirements: 6.3_
 - [ ] 7. The agent answers all its conversation starters on the demo site.
   - _Requirements: 6.3_
-- [x] 8. `ship-check` action: verdict, reasons and rule, read only; an edited page is never ready (PR #44, PR #53, test `rovo`).
+- [x] 8. `ship-check` action: verdict, reasons and rule, read only; an edited page is never ready (test `rovo`).
   - _Requirements: 7.1, 7.2, 7.3_
-- [x] 9. `decisions` action: who decided each threat, when and why, read only (PR #44, test `rovo`).
+- [x] 9. `decisions` action: who decided each threat, when and why, read only (test `rovo`).
   - _Requirements: 8.1, 8.2_
 - [x] 10. `list-threats` and the agent prompt group threats as the page card does: to review, then accepted, then dismissed, counted by the shared `reviewCounts` (`src/api/types.ts`) the card's headline uses. Status says "to review", not "draft"; the STRIDE type is in words for `list-threats`, `explain-threat` and `threat-stories` (test `rovo`, "on the Event pipeline sample").
   - _Requirements: 1.1, 1.4_

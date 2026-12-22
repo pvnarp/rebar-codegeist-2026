@@ -1,6 +1,6 @@
 # Design: first run
 
-Built in the first-run PR, except install to first map on the demo site.
+Built, except install to first map on the demo site.
 
 ## Forge modules
 

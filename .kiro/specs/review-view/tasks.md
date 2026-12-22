@@ -2,7 +2,7 @@
 
 > This tasks.md is the source of truth for what is built in this area. The order of work across areas is in [../README.md](../README.md). On any conflict, [docs/product.md](../../../docs/product.md) wins.
 
-Tasks 4 and 5 merged in PR #19; task 6 came with the threat map; tasks 3, 7, 8 and 9 came together.
+Tasks 4 and 5 merged first; task 6 came with the threat map; tasks 3, 7, 8 and 9 came together.
 
 - [x] 1. Accept, dismiss with a reason and reopen from each card (built in the macro; see [core-draft](../core-draft/tasks.md) task 8).
   - _Requirements: 3.1, 3.2_

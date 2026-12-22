@@ -1,6 +1,6 @@
 # Design: review view
 
-Built on main: accept, dismiss with a reason and reopen in the macro cards (`ReviewControls.tsx`, `reviewThreat`); the create button with its count (`StoriesPanel.tsx`); and, from PR #19, the page sentences in the macro state, the page text beside the cards (`PageText.tsx`), **Show in page text** highlighting a card's sentences while their text still matches its quotes (`source.ts`, test `source`), and Rebar's own sample page (`samples/rebar.adf.json`). The full-screen review, edit, **Add a threat** and the assumptions strip are built as below.
+Built on main: accept, dismiss with a reason and reopen in the macro cards (`ReviewControls.tsx`, `reviewThreat`); the create button with its count (`StoriesPanel.tsx`); and the page sentences in the macro state, the page text beside the cards (`PageText.tsx`), **Show in page text** highlighting a card's sentences while their text still matches its quotes (`source.ts`, test `source`), and Rebar's own sample page (`samples/rebar.adf.json`). The full-screen review, edit, **Add a threat** and the assumptions strip are built as below.
 
 ## Built modules
 
