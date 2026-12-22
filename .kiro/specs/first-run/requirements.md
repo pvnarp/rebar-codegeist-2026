@@ -1,6 +1,6 @@
 # Requirements: first run
 
-A welcome screen, a sample page and settings, so a new site reaches its first threat model fast. Built in the first-run PR except the under-a-minute check on the demo site (1.3). Based on [product.md](../../../docs/product.md), [architecture.md](../../../docs/architecture.md) and [decisions.md](../../../docs/decisions.md). product.md wins on any conflict.
+A welcome screen, a sample page and settings, so a new site reaches its first threat model fast. Built, except the under-a-minute check on the demo site (1.3). Based on [product.md](../../../docs/product.md), [architecture.md](../../../docs/architecture.md) and [decisions.md](../../../docs/decisions.md). product.md wins on any conflict.
 
 ## Requirement 1: Welcome
 

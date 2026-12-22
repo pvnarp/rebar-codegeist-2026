@@ -97,8 +97,8 @@ const LEGACY_DISMISSED =
 const LEGACY_STORY_HREF = /^https:\/\/[^/?#]+\/issues\/\?jql=id%20%3D%20\d+$/;
 
 /**
- * Whether a panel is a section Rebar wrote before PR #52 added the
- * lozenge (commit 466aca0), so recording again replaces it instead of
+ * Whether a panel is a section Rebar wrote before the lozenge was
+ * added, so recording again replaces it instead of
  * adding a second one. Only that generator's exact shape counts: a note
  * panel of six blocks, the heading, the "Recorded on ... by @person"
  * line with its fixed wording, and the two counted lists whose items
